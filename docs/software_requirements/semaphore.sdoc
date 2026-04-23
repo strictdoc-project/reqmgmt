@@ -3,7 +3,43 @@ TITLE: Semaphores
 REQ_PREFIX: ZEP-SRS-5-
 
 [GRAMMAR]
-IMPORT_FROM_FILE: software_requirements.sgra
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TYPE
+    TYPE: SingleChoice(Functional, Non-Functional)
+    REQUIRED: True
+  - TITLE: COMPONENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: USER_STORY
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: File
 
 [TEXT]
 STATEMENT: >>>
@@ -85,6 +121,16 @@ The Zephyr RTOS shall provide a mechanism allowing threads to acquire a semaphor
 RELATIONS:
 - TYPE: Parent
   VALUE: ZEP-SYRS-14
+- TYPE: File
+  VALUE: include/zephyr/kernel.h
+  FUNCTION: k_sem_take
+- TYPE: File
+  VALUE: kernel/sem.c
+  FUNCTION: z_impl_k_sem_take
+- TYPE: File
+  VALUE: tests/kernel/semaphore/semaphore/src/main.c
+  FUNCTION: sem_multi_take_timeout_diff_sem_helper
+- TYPE: File
 
 [REQUIREMENT]
 UID: ZEP-SRS-5-7
